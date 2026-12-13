@@ -112,6 +112,9 @@ ipython_config.py
 #   https://pdm.fming.dev/#use-with-ide
 .pdm.toml
 
+#Data
+
+
 # PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
 __pypackages__/
 
@@ -169,3 +172,102 @@ cython_debug/
 # Data
 ./Data/
 .nii.gz
+
+# models
+./models/
+.pth
+
+# IPython Notebook
+.ipynb_checkpoints
+
+
+# pyenv
+.python-version
+
+# celery beat schedule file
+celerybeat-schedule
+
+# dotenv
+.env
+
+# virtualenv
+venv/
+ENV/
+
+# Spyder project settings
+.spyderproject
+
+# Rope project settings
+.ropeproject
+
+*.memmap
+*.png
+*.zip
+*.npz
+*.npy
+*.jpg
+*.jpeg
+.idea
+*.txt
+.idea/*
+*.png
+*.nii.gz
+*.nii
+*.tif
+*.bmp
+*.pkl
+*.xml
+*.pkl
+*.pdf
+*.png
+*.jpg
+*.jpeg
+!asserts/BraTSPED_00005_combined_tumor_anatomy.png
+
+*.model
+
+*.h5
+*.keras
+*.json
+
+**/nnUNet_preprocessed/
+**/*.b2nd
+
+
+# Generated nnU-Net data and model checkpoints
+**/nnUNet_raw/
+**/nnUNet_results/
+**/checkpoints/
+**/*.pth
+**/*.pt
+**/*.ckpt
+
+
+image_2_report/.venv
+image_2_report/data/*
+image_2_report/REPORTS/*
+
+
+nnUNet_arxiv/*
+
+
+TriALS/data/*
+.venv/*
+checkpoints/*
+nnUNet_raw/*
+nnUNet_preprocessed/*
+/nnUNet_preprocessed_*/*
+*/nnUNet_results/*
+nnUNet_raw_data/*
+*/nnUNet_results_*/*med-sam-brain/Miniconda3-latest-Linux-x86_64.sh
+**/.venv/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+med-sam-brain/Miniconda3-latest-Linux-x86_64.sh
+/nnUNet/REPORTS/
+
+nnUNet/nnUNet_results_ET/Dataset202_BraTS_1/*
