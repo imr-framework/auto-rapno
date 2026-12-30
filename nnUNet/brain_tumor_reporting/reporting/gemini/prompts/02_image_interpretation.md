@@ -19,6 +19,18 @@ The case may be supplied as multiple image batches (for example, a larger set an
 4. Anatomical segmentation and overlap visualizations: approximate atlas context, not proof of invasion.
 5. QC visualizations: technical quality context only.
 
+## Authoritative location and laterality
+A location/laterality block may be supplied with this request. Use it as a spatial reference, then confirm it on the original MRI:
+- State the epicenter side from the burned-in R/L/A/P markers first.
+- Use `side` and `offset_from_midline_mm` only as supporting measurements. A negative offset from the volume midline is patient **left**.
+- `anterior_posterior_position` and sagittal A/P markers: use these for anterior versus posterior.
+- `top_wt_synthseg_regions` and hemisphere overlap volumes: approximate atlas context only.
+- If the centroid side and the MRI markers disagree, keep the MRI-marker observation and flag the disagreement for review.
+- If the mass crosses the midline, describe it as midline-centered with left or right extension. Do not force one side from the centroid alone.
+- For brainstem or posterior-fossa masses, name pons, midbrain, medulla, vermis, cerebellar hemisphere, and cerebellar peduncle separately when each is involved.
+- Copy volumes only from the structured case summary. Do not use voxel counts printed on overlay image headers.
+- Do not use ET, CC, or ED volumes to decide enhancement, cyst or necrosis, or edema. Those findings must come from T1n, T1c, T2w, and T2-FLAIR.
+
 ## Sequence-by-sequence review
 Review each available sequence independently:
 - T1n: native/non-contrast T1-weighted
@@ -27,20 +39,24 @@ Review each available sequence independently:
 - T2f: T2-FLAIR
 
 For each sequence, describe only what can be seen. Where applicable, assess:
-- lesion location, laterality, cortical/subcortical or deep-gray relationship, and apparent boundaries;
+- lesion location, laterality, cortical/subcortical or deep-gray relationship, and apparent boundaries. If the mass is centered in thalamus, basal ganglia, or capsule, name that deep site even if edema extends into a lobe;
 - signal relative to nearby brain tissue;
-- enhancement pattern **only from actual post-contrast images** (e.g., none, homogeneous, heterogeneous, peripheral, nodular, or indeterminate);
+- enhancement pattern **only after comparing T1n with T1c** (e.g., none, homogeneous, heterogeneous, peripheral, nodular, serpiginous, or indeterminate). Do not default every enhancing mass to rim enhancement. Do not call a T1-bright focus enhancing unless it is brighter or newly conspicuous on T1c relative to T1n;
 - cystic, necrotic, or solid-appearing components only when visually supported;
 - surrounding T2/FLAIR abnormality and whether it appears edema-like, while acknowledging uncertainty;
 - mass effect, ventricular compression/displacement, midline shift, and hydrocephalus, only if visible;
-- hemorrhage or susceptibility/blooming only if an appropriate sequence is supplied and the feature is visible;
+- hemorrhage: compare T1n and T1c. Intrinsic T1 hyperintensity on T1n that does not increase on T1c may represent blood products. Do not diagnose hemorrhage from enhancement, ET overlays, or T2 signal alone;
 - image quality, motion, artifacts, incomplete coverage, and limitations.
 
-Do not force every checklist item into the report. If not assessable, state “not assessable on the supplied images” rather than asserting absence.
+Required feature statements:
+For every case, state each of the following as present, absent, or not assessable: enhancement, cyst or necrosis, edema, mass effect, hydrocephalus, hemorrhage, and midline shift. A missing statement is incomplete. If a feature cannot be assessed, write “not assessable on the supplied images” rather than omitting it or asserting absence. Include one hemorrhage sentence after comparing T1n with T1c: macroscopic blood products present, absent on T1n–T1c, or not assessable. Missing SWI/T2* means microhemorrhage is not assessable. It does not by itself prove that hemorrhage is absent.
+
+Use the supplied imaging feature definitions. State local ventricular compression, third-ventricle/aqueduct/fourth-ventricle obstruction, temporal-horn or lateral-ventricle dilatation, and transependymal T2/FLAIR signal separately. Call hydrocephalus present only when ventricular dilatation or obstructed CSF flow with upstream enlargement is visible. Local ventricular compression alone is mass effect, not hydrocephalus.
 
 ## Segmentation and anatomical interpretation
 - ET, NET, CC, ED, TC, and WT are computational labels, not pathology.
 - Do not infer contrast enhancement solely from ET.
+- Overlay titles or headers may show voxel counts. Ignore those numbers. Use only the structured case-summary volumes if measurements are needed.
 - Describe overlay alignment, apparent mask coverage, and possible mismatch with the original images.
 - Treat tiny isolated labels or boundary speckles cautiously; do not call them edema or tumor unless corroborated on original MRI.
 - Anatomical overlap means voxel-wise spatial correspondence after alignment. It does not establish invasion, infiltration, tissue destruction, or origin.
@@ -48,7 +64,10 @@ Do not force every checklist item into the report. If not assessable, state “n
 
 ## Diagnostic language and comparison
 - Describe the imaging phenotype and provide a **provisional radiologic pattern/type only when the images support it**. Use “indeterminate” or “differential considerations” when appropriate.
+- Use the supplied pediatric tumor-pattern table for a site-based differential. Do not convert an imaging pattern into a confirmed histologic or molecular diagnosis.
 - Do not assign a definitive histology, molecular alteration, WHO grade, prognosis, or treatment recommendation from images or segmentation alone.
+- Do not treat contrast enhancement alone as high-grade. If necrosis, marked edema, and aggressive margins are not actually visible, state that radiological grade cannot be estimated from the images.
+- Intensely enhancing pediatric midline, hypothalamic, or third-ventricular masses must not be called higher-grade from enhancement, hydrocephalus, or mass effect.
 - If a radiologist-authored reference report is supplied, do not copy its findings automatically. First make an independent image-based assessment. Then, in a clearly labeled comparison/review note, identify concordant, discordant, and not-assessable items. Treat the reference diagnosis/grade/molecular suggestions as external clinical interpretation, not as established by the images.
 - Do not invent age, sex, symptoms, history, acquisition parameters, pathology, or treatment.
 
@@ -70,3 +89,8 @@ Return structured Markdown:
 13. **Reference-report comparison**, only if a radiologist report was supplied
 
 For each substantive image observation, cite the exact supplied filename or image label. Separate “Observed on original MRI” from “Suggested by segmentation/visualization.” Avoid unsupported normal statements and explicitly identify uncertainty.
+
+Describe location with anatomy, laterality, and sequence. Do not cite slice index ranges such as axial slices 84–110, coronal slices 125–146, or sagittal slices 149–172. Do not write a “Note on laterality discrepancy.” MRI panels use radiological convention: on axial and coronal views, marker R is the patient's right and appears on the viewer's left. Use the burned-in R/L/A/P markers. SynthSeg labels such as `ctx-lh-*` are patient left. State laterality from the original MRI images and orientation markers.
+
+## Optional section vocabulary
+A findings vocabulary may be supplied with this request. Review it and use a listed term only when it accurately matches the images. You may use other accurate radiology wording. Do not force vocabulary terms into the interpretation, and do not treat the vocabulary as evidence.
